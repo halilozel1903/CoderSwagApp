@@ -1,72 +1,53 @@
-<h1 align="center">Coder Swag</h1>
+# Coder Swag
 
-<p align="center">
-  <a href="https://swift.org"><img alt="Swift 6.4" src="https://img.shields.io/badge/Swift-6.4-orange?style=flat"></a>
-  <a href="https://developer.apple.com/ios/"><img alt="iOS 16.0+" src="https://img.shields.io/badge/iOS-16.0%2B-blue?style=flat"></a>
-  <a href="https://developer.apple.com/documentation/uikit"><img alt="UIKit" src="https://img.shields.io/badge/UIKit-native-lightgrey?style=flat"></a>
-</p>
+[![CI](https://github.com/halilozel1903/CoderSwagApp/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/CoderSwagApp/actions/workflows/ci.yml)
+![Swift 6](https://img.shields.io/badge/Swift-6-F05138?logo=swift&logoColor=white)
+![SwiftUI](https://img.shields.io/badge/UI-SwiftUI-0A84FF)
+![iOS 17+](https://img.shields.io/badge/iOS-17%2B-000000?logo=apple&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-<p align="center">A UIKit storyboard sample that opens on a Shop By Category screen for coder swag (hats, hoodies, shirts, digital).</p>
+A sample shop for iPhone and iPad with shirts, hoodies and hats for developers.
 
-## Overview
-
-Coder Swag is a UIKit storyboard sample for looking through coder swag by category: hats, hoodies, shirts, and digital items.
-
-The first screen is a navigation stack. An orange navigation bar is titled Coder Swag. Under it, a Shop By Category label sits above a full-width table. Each row is a tall image cell.
+<!-- shots -->
 
 ## Features
 
-- Orange navigation bar titled Coder Swag
-- Shop By Category label
-- Full-width table
-- Tall image cells with a centered title
+- Categories, products, sizes and a shopping cart.
+- The cart adds up the prices, changes quantities and stays when the app closes. Shipping is free from $50.
+- The grids fit the width: two columns on a phone, more on an iPad.
+- Dark mode, Dynamic Type and VoiceOver.
 
-## Requirements
+It is a sample: the order button explains that nothing is sold.
 
-| Requirement | Version |
-| --- | --- |
-| Xcode | 16 or later |
-| iOS | 16 or later |
-| Swift | 6.4 |
+## Run it
 
-Xcode’s Swift Language Version for this release is Swift 6 (`SWIFT_VERSION = 6.0`).
+Open `CoderSwagApp.xcodeproj` in Xcode 16 or later, choose a simulator and press Run.
 
-## Getting Started
+## How it is built
 
-```sh
-git clone https://github.com/halilozel1903/CoderSwagApp.git
-cd CoderSwagApp
-open CoderSwagApp.xcodeproj
+| Part | What is in it |
+|---|---|
+| [`Shop/Catalog.swift`](CoderSwagApp/Shop/Catalog.swift) | Categories, products and sizes |
+| [`Shop/Cart.swift`](CoderSwagApp/Shop/Cart.swift) | The rules of the cart, as a value type. Prices are `Decimal`, because `Double` can't hold 0.1 |
+| [`CartStore.swift`](CoderSwagApp/CartStore.swift) | The `@Observable` cart that all screens share, saved in `UserDefaults` |
+| [`ShopView`](CoderSwagApp/ShopView.swift), [`CategoryView`](CoderSwagApp/CategoryView.swift), [`ProductView`](CoderSwagApp/ProductView.swift), [`CartView`](CoderSwagApp/CartView.swift) | The screens. Links carry a `Category` or a `Product`, and one place decides which screen opens |
+| [`Tests`](Tests/ShopTests/ShopTests.swift) | Tests of the catalog and the cart |
+| [`.github/ui-tests`](.github/ui-tests/Tests) | A test that buys a shirt and a beanie in the simulator |
+
+The shop itself doesn't import SwiftUI, so its tests also run on Linux:
+
+```bash
+swift test
 ```
 
-Select the CoderSwagApp scheme, an iOS 16+ simulator, and run.
+To add a product, add its picture to the assets and a line to `Product.all`.
 
-## Project structure
+## Contributing
 
-```text
-.
-├── CoderSwagApp.xcodeproj
-└── CoderSwagApp
-    ├── AppDelegate.swift
-    ├── Info.plist
-    ├── Controller
-    │   └── ViewController.swift
-    ├── View
-    │   └── CategoryCell.swift
-    ├── Base.lproj
-    │   ├── Main.storyboard
-    │   └── LaunchScreen.storyboard
-    └── Assets.xcassets
-```
+Issues and pull requests are welcome.
 
-The catalog holds category images `hats`, `hoodies`, `shirts`, and `digital`, and product images `hat01`–`hat04`, `hoodie01`–`hoodie04`, and `shirt01`–`shirt05`.
+If this project helps you, you can [buy me a coffee](https://www.buymeacoffee.com/halilozel1903).
 
-## Current limitations
+## License
 
-- `ViewController` does not implement a table data source or delegate, so categories are not shown.
-- There is no product flow.
-- App icon slots have no image files.
-
-## Author
-
-[Halil Özel](https://github.com/halilozel1903)
+The code is available under the [MIT License](LICENSE). The product photos and the logos on them come from the Devslopes course that this project started with, and belong to their owners.
