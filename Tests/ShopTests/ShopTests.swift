@@ -15,8 +15,8 @@ struct CatalogTests {
     }
 
     @Test func hatsHaveOneSize() {
-        #expect(Category.hats.products.allSatisfy(\.sizes.isEmpty))
-        #expect(Category.shirts.products.allSatisfy { $0.sizes == Size.allCases })
+        #expect(Set(Category.hats.products.map(\.sizes)) == [[]])
+        #expect(Set(Category.shirts.products.map(\.sizes)) == [Size.allCases])
     }
 }
 
