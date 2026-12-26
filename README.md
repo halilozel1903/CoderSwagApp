@@ -8,7 +8,9 @@
 
 A sample shop for iPhone and iPad with shirts, hoodies and hats for developers.
 
-<!-- shots -->
+| Shop | Shirts | Product | Cart |
+| :---: | :---: | :---: | :---: |
+| <img src="docs/screenshots/shop.png" width="220" alt="Shop"> | <img src="docs/screenshots/shirts.png" width="220" alt="Shirts"> | <img src="docs/screenshots/product.png" width="220" alt="Product"> | <img src="docs/screenshots/cart.png" width="220" alt="Cart"> |
 
 ## Features
 
